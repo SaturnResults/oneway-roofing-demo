@@ -830,9 +830,7 @@ h3 { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.02em; }
   font-size: 0.88rem;
 }
 
-.mobile-bar { display: none; }
-
-/* Floating WhatsApp button (desktop + tablet; phones use the bottom bar) */
+/* Floating WhatsApp button */
 .wa-float {
   position: fixed;
   right: 24px;
@@ -912,9 +910,13 @@ h3 { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.02em; }
 
 @media (max-width: 760px) {
   :root { --header-h: 66px; }
-  body { padding-bottom: 76px; }
   .topbar { display: none; }
-  .wa-float { display: none; }
+  .wa-float {
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    height: 56px;
+    padding: 0 13px;
+  }
   .header .brand__logo { height: 48px; }
   .hero__bgmark { width: 560px; left: -100px; bottom: 30px; }
   .hero__actions .btn { flex: 1 1 auto; }
@@ -933,21 +935,6 @@ h3 { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.02em; }
   .field-row { grid-template-columns: 1fr; }
   .faq details p { padding-right: 0; }
   .footer__grid { grid-template-columns: 1fr; gap: 2rem; }
-
-  .mobile-bar {
-    position: fixed;
-    left: 0; right: 0; bottom: 0;
-    z-index: 60;
-    display: grid;
-    grid-template-columns: 0.8fr 1.2fr 0.9fr;
-    gap: 0.5rem;
-    padding: 0.65rem 12px calc(0.65rem + env(safe-area-inset-bottom));
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: blur(8px);
-    border-top: 1px solid var(--line);
-    box-shadow: 0 -8px 24px -18px rgba(8, 19, 50, 0.4);
-  }
-  .mobile-bar .btn { gap: 0.4rem; padding: 0.85rem 0.4rem; font-size: 1rem; letter-spacing: 0.05em; }
 }
 
 @media (max-width: 400px) {
